@@ -4,12 +4,16 @@ export interface Item {
     checked: boolean,
 }
 
-export default class ListItem implements Item { 
-    constructor( 
-        private _id: string = '',
-        private _item: string = '',
-        private _checked: boolean = false,
-    ) {}
+export default class ListItem implements Item {
+    private _id: string
+    private _item: string
+    private _checked: boolean
+
+    constructor(id: string = '', item: string = '', checked: boolean = false) {
+        this._id = id
+        this._item = item
+        this._checked = checked
+    }
 
     get id(): string {
         return this._id;
